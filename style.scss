@@ -1,0 +1,530 @@
+
+// =====================================
+// VARIABLES
+// =====================================
+
+$bg: #ece8e0;
+$card: #fffdf8;
+$ink: #1e2230;
+$muted: #6f7482;
+$line: #e2dccf;
+$surface: #f4f0e8;
+$accent: #e8590c;
+
+$colors: (
+  1: #e8590c,
+  2: #0c8f8a,
+  3: #4c4ccf,
+  4: #c98a00,
+  5: #c2255c,
+  6: #2f9e44
+);
+
+$shadow: 0 12px 34px rgba(30, 34, 48, .16);
+
+
+// =====================================
+// GLOBAL
+// =====================================
+
+:root {
+  color-scheme: light;
+  --bg: #{$bg};
+  --card: #{$card};
+  --ink: #{$ink};
+  --muted: #{$muted};
+  --line: #{$line};
+  --surface: #{$surface};
+  --accent: #{$accent};
+  --accent-ink: #fff;
+  --shadow: #{$shadow};
+}
+
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --bg: #14161b;
+  --card: #20242c;
+  --ink: #f1efe9;
+  --muted: #9aa0ae;
+  --line: #343a47;
+  --surface: #2a2f3a;
+  --accent: #ff8a3d;
+  --accent-ink: #14161b;
+  --shadow: 0 12px 34px rgba(0, 0, 0, .5);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-padding-top: env(safe-area-inset-top, 0px);
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: grid;
+  place-items: center;
+  padding: 70px 14px 28px;
+
+  color: var(--ink);
+  font-family: "DM Sans", sans-serif;
+  font-size: 15px;
+  font-weight: 700;
+
+  background:
+    radial-gradient(circle at 8% 16%, var(--line) 0 56px, transparent 57px),
+    radial-gradient(circle at 94% 30%, var(--line) 0 84px, transparent 85px),
+    radial-gradient(circle at 86% 90%, var(--line) 0 48px, transparent 49px),
+    radial-gradient(circle at 4% 84%, var(--line) 0 92px, transparent 93px),
+    var(--bg);
+
+  background-attachment: fixed;
+  transition: background-color .3s, color .3s;
+}
+
+main {
+  width: 100%;
+  max-width: 480px;
+}
+
+
+// =====================================
+// CARD
+// =====================================
+
+.card {
+  width: 100%;
+  padding: 28px 22px;
+  text-align: center;
+
+  background: var(--card);
+  border-radius: 28px;
+  box-shadow: var(--shadow);
+
+  transition: background-color .3s;
+}
+
+h1, h2 {
+  font-family: "Manrope", sans-serif;
+  font-weight: 800;
+  line-height: 1.25;
+  letter-spacing: -.7px;
+  margin: 0 0 14px;
+}
+
+h1 {
+  font-size: 1.9rem;
+}
+
+h2 {
+  font-size: 1.25rem;
+  margin: 6px 4px 18px;
+}
+
+p {
+  line-height: 1.6;
+  margin: 0 0 14px;
+}
+
+.muted {
+  color: var(--muted);
+  font-size: .9rem;
+}
+
+
+// =====================================
+// START SCREEN
+// =====================================
+
+.faces {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 4px 0 20px;
+
+  span {
+    width: 62px;
+    height: 62px;
+    border-radius: 50%;
+    display: grid;
+    place-items: center;
+    font-size: 2rem;
+  }
+
+  @each $number, $color in $colors {
+    span:nth-child(#{$number}) {
+      background: $color;
+    }
+  }
+}
+
+
+// =====================================
+// PROGRESS
+// =====================================
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 7px;
+  margin-bottom: 12px;
+
+  i {
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--line);
+
+    &.done {
+      background: var(--accent);
+    }
+
+    &.now {
+      background: var(--ink);
+      transform: scale(1.3);
+    }
+  }
+}
+
+.qn {
+  display: inline-block;
+  background: var(--surface);
+  border-radius: 99px;
+  padding: 5px 14px;
+  font-size: .82rem;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+
+// =====================================
+// QUESTION ILLUSTRATIONS
+// =====================================
+
+.art {
+  width: 160px;
+  height: 125px;
+  margin: 5px auto 12px;
+
+  display: grid;
+  place-items: center;
+
+  font-size: 5rem;
+  line-height: 1;
+
+  // All illustrations are static.
+  // Question 4's ghost has no animation.
+}
+
+
+// =====================================
+// ANSWER OPTIONS
+// =====================================
+
+.opts {
+  display: grid;
+  gap: 10px;
+
+  &.two {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.opt {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  width: 100%;
+  padding: 13px 14px;
+
+  color: var(--ink);
+  background: var(--surface);
+  border: 2px solid var(--line);
+  border-radius: 16px;
+
+  font-family: "DM Sans", sans-serif;
+  font-size: .94rem;
+  font-weight: 800;
+  text-align: left;
+
+  cursor: pointer;
+
+  transition: transform .12s, border-color .12s;
+
+  span {
+    flex: 1;
+    text-align: center;
+  }
+
+  b {
+    width: 30px;
+    height: 30px;
+    flex: none;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 50%;
+    color: #fff;
+
+    font-family: "Manrope", sans-serif;
+    font-size: .9rem;
+  }
+
+  &:hover {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  &:active {
+    transform: scale(.98);
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+  }
+}
+
+@each $number, $color in $colors {
+  .o#{$number} b {
+    background: $color;
+  }
+}
+
+.opts.two {
+  .opt {
+    justify-content: center;
+    padding: 24px 10px;
+    font-family: "Manrope", sans-serif;
+    font-size: 1.05rem;
+    text-align: center;
+  }
+}
+
+
+// =====================================
+// BUTTONS
+// =====================================
+
+button {
+  font: inherit;
+}
+
+.primary {
+  background: var(--accent);
+  color: var(--accent-ink);
+
+  border: 0;
+  border-radius: 99px;
+
+  padding: 14px 36px;
+
+  font-family: "Manrope", sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+
+  cursor: pointer;
+
+  box-shadow: 0 5px 0 rgba(0, 0, 0, .18);
+
+  transition: transform .1s;
+
+  &:hover {
+    filter: brightness(1.05);
+  }
+
+  &:active {
+    transform: translateY(3px);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, .18);
+  }
+}
+
+.ghost-back {
+  background: var(--surface);
+  border: 0;
+  border-radius: 99px;
+
+  color: var(--muted);
+  padding: 9px 20px;
+  margin-top: 16px;
+
+  font-weight: 800;
+  cursor: pointer;
+}
+
+
+// =====================================
+// RESULTS
+// =====================================
+
+.big {
+  width: 128px;
+  height: 128px;
+
+  display: grid;
+  place-items: center;
+
+  border-radius: 50%;
+  background: var(--accent);
+
+  font-size: 4.2rem;
+  margin: 0 auto 14px;
+
+  // Static result icon, no bouncing animation.
+}
+
+.pills {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 14px;
+}
+
+.pill {
+  background: var(--surface);
+  border-radius: 99px;
+  padding: 6px 14px;
+  font-size: .83rem;
+  font-weight: 800;
+
+  &.hl {
+    background: var(--accent);
+    color: var(--accent-ink);
+  }
+}
+
+.combo {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 6px;
+  margin: 6px 0 12px;
+
+  i {
+    font-style: normal;
+    background: var(--surface);
+    border-radius: 10px;
+    padding: 5px 10px;
+    font-size: .85rem;
+  }
+}
+
+
+// =====================================
+// DARK MODE SWITCH
+// =====================================
+
+.theme {
+  position: fixed;
+  top: calc(env(safe-area-inset-top, 0px) + 14px);
+  right: 14px;
+  z-index: 10;
+
+  width: 68px;
+  height: 36px;
+
+  border-radius: 99px;
+  border: 2px solid var(--line);
+
+  background: var(--surface);
+  color: var(--muted);
+
+  padding: 0;
+  cursor: pointer;
+
+  .sun, .moon {
+    position: absolute;
+    top: 6px;
+    font-size: 17px;
+  }
+
+  .sun {
+    left: 8px;
+  }
+
+  .moon {
+    right: 9px;
+  }
+
+  .knob {
+    position: absolute;
+    top: 2px;
+    left: 2px;
+
+    width: 28px;
+    height: 28px;
+
+    border-radius: 50%;
+    background: var(--accent);
+
+    transition: transform .3s;
+  }
+
+  &:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 2px;
+  }
+}
+
+:root[data-theme="dark"] .theme .knob {
+  transform: translateX(32px);
+}
+
+
+// =====================================
+// TRANSITIONS
+// =====================================
+
+.pop {
+  animation: pop .3s ease-out;
+}
+
+@keyframes pop {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+
+// =====================================
+// RESPONSIVE
+// =====================================
+
+@media (max-width: 380px) {
+  .card {
+    padding: 24px 16px;
+  }
+
+  h1 {
+    font-size: 1.7rem;
+  }
+
+  .opt {
+    font-size: .87rem;
+  }
+
+  .faces span {
+    width: 54px;
+    height: 54px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
