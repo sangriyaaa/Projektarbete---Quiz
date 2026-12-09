@@ -365,6 +365,22 @@ button {
     padding: 5px 10px;
     font-size: .85rem;
   }
+
+  .blueprint {
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 16px;
+}
+}
+
+.blueprint {
+  color: var(--muted);
+  font-size: .72rem;
+  font-weight: 600;
+  line-height: 1.6;
+  margin: 0 0 16px;
 }
 
 .theme {

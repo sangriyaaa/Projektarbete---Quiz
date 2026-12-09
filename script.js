@@ -101,7 +101,7 @@ const QUESTIONS = [
     ]
   },
   {
-    q: "When life suddenly doesn't go according to plan, what do you do?",
+    q: "When life suddenly doesn’t go according to plan, what do you do?",
     art: "🧭",
     opts: [
       ["A", "Adapt quickly and make the best of it"],
@@ -122,23 +122,18 @@ const ANIMALS = [
     combos: [
       {
         label: "The Cozy Hermit",
-        blueprint: "B/D|D/F|C/D|Yes|C|A/C|C/D|Cold"
+        blueprint: "B/D|D/F|C/D|Yes|C|A/C|C/D|Cold|B/D|A/D|C/D"
       },
       {
         label: "The Quiet Wanderer",
-        blueprint: "D|E/F|D|No|A/C|C/D|C/D|Warm"
+        blueprint: "D|E/F|D|No|A/C|C/D|C/D|Warm|B/D|B/D|C/D"
       },
       {
         label: "The Gentle Friend",
-        blueprint: "A/B|B/F|C|Yes|C|A/C|B/C|Cold"
+        blueprint: "A/B|B/F|C|Yes|C|A/C|B/C|Cold|A/C|A/D|C/D"
       }
-    ],
-
-    extra: [
-      ["B/D", "D", "D"],
-      ["D", "D", "C"],
-      ["A/C", "D", "C"]
     ]
+
   },
 
   {
@@ -150,23 +145,18 @@ const ANIMALS = [
     combos: [
       {
         label: "The Born Leader",
-        blueprint: "A/C|A/C|A/B|No|D|B/F|A|Warm"
+        blueprint: "A/C|A/C|A/B|No|D|B/F|A|Warm|A/C|A/C|A/B"
       },
       {
         label: "The Lone Alpha",
-        blueprint: "C|C/E|A/D|No|A/D|B/F|A/D|Warm"
+        blueprint: "C|C/E|A/D|No|A/D|B/F|A/D|Warm|A/D|C|B"
       },
       {
         label: "The Social Captain",
-        blueprint: "A/C|A/B|B|No|B/D|B/E|A/B|Cold"
+        blueprint: "A/C|A/B|B|No|B/D|B/E|A/B|Cold|A/C|A/C|B/D"
       }
-    ],
-
-    extra: [
-      ["A", "A/C", "B"],
-      ["A", "C", "B"],
-      ["A", "C", "B"]
     ]
+
   },
 
   {
@@ -178,23 +168,18 @@ const ANIMALS = [
     combos: [
       {
         label: "The High Flyer",
-        blueprint: "C/D|C/E|A/D|No|A/D|D/F|D|Cold"
+        blueprint: "C/D|C/E|A/D|No|A/D|D/F|D|Cold	|B/D|B/C|C"
       },
       {
         label: "The Free Spirit",
-        blueprint: "A/D|A/E|B/D|No|A/B|D/F|B/D|Warm"
+        blueprint: "A/D|A/E|B/D|No|A/B|D/F|B/D|Warm|B/D|B|A/D"
       },
       {
         label: "The Night Owl Eagle",
-        blueprint: "B/D|D/E|C/D|Yes|A|C/D|A/D|Cold"
+        blueprint: "B/D|D/E|C/D|Yes|A|C/D|A/D|Cold|B/D|B/D|C/D"
       }
-    ],
-
-    extra: [
-      ["B/D", "B/D", "C"],
-      ["D", "B", "D"],
-      ["D", "B", "C"]
     ]
+
   },
 
   {
@@ -206,23 +191,18 @@ const ANIMALS = [
     combos: [
       {
         label: "The Life of the Party",
-        blueprint: "A/C|A/B|B|No|B|E/F|B|Warm"
+        blueprint: "A/C|A/B|B|No|B|E/F|B|Warm|A/C|A/B|A/D"
       },
       {
         label: "The Easy Charmer",
-        blueprint: "A/B|A/F|B/C|Yes|B/C|A/E|B|Warm"
+        blueprint: "A/B|A/F|B/C|Yes|B/C|A/E|B|Warm|A/C|A/D|D"
       },
       {
         label: "The Deep Thinker",
-        blueprint: "A/D|B/E|B/D|Yes|A/B|A/E|B/D|Cold"
+        blueprint: "A/D|B/E|B/D|Yes|A/B|A/E|B/D|Cold|B/C|A/B|C/D"
       }
-    ],
-
-    extra: [
-      ["A/C", "A", "A/D"],
-      ["A/C", "A", "A/D"],
-      ["B/C", "A", "C/D"]
     ]
+
   }
 ];
 
