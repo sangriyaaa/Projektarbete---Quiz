@@ -225,12 +225,12 @@ function start() {
       <h1>Which animal are you?</h1>
 
       <p>
-        11 personal questions.
+        ${QUESTIONS.length} personal questions.
         One animal that matches your personality.
       </p>
 
       <button class="primary" id="go">
-        Let's go!
+        Let’s go!
       </button>
 
     </div>
@@ -324,48 +324,32 @@ function result() {
 
   const ranked = ANIMALS.map(animal => {
 
-    const best = animal.combos.map((combo, comboIndex) => {
+const best = animal.combos.map(combo => {
 
-      let matches = 0;
-      let score = 0;
+  let matches = 0;
+  let score = 0;
 
-      const blueprintSlots = slots(combo);
+  slots(combo).forEach((slot, i) => {
 
-      blueprintSlots.forEach((slot, i) => {
+    if (slot.includes(answers[i])) {
 
-        if (slot.includes(answers[i])) {
+      matches++;
 
-          matches++;
+      score +=
+        1 +
+        0.3 * (1 - slot.length / QUESTIONS[i].opts.length) +
+        (QUESTIONS.length - i) * 0.0005;
+    }
 
-          score +=
-            1 +
-            0.3 * (1 - slot.length / QUESTIONS[i].opts.length) +
-            (QUESTIONS.length - i) * 0.0005;
-        }
+  });
 
-      });
+  return {
+    combo,
+    matches,
+    score
+  };
 
-      animal.extra[comboIndex].forEach((slot, i) => {
-
-        const questionIndex = i + 8;
-        const acceptedAnswers = slot.split("/");
-
-        if (acceptedAnswers.includes(answers[questionIndex])) {
-
-          matches++;
-
-          score += 1.15;
-        }
-
-      });
-
-      return {
-        combo,
-        matches,
-        score
-      };
-
-    }).sort((a, b) => b.score - a.score);
+}).sort((a, b) => b.score - a.score);
 
     return {
       animal,
@@ -430,9 +414,9 @@ function result() {
         ${answers.map(x => `<i>${x}</i>`).join("")}
       </div>
 
-      <p class="muted">
-        Closest personality combination:
-        ${top.combo.label}
+      <p class="blueprint">
+        Closest combo (${top.combo.label}):
+        ${top.combo.blueprint.split("|").join(" · ")}
       </p>
 
       <button class="primary" id="again">
