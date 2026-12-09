@@ -1,8 +1,4 @@
 
-// =====================================
-// VARIABLES
-// =====================================
-
 $bg: #ece8e0;
 $card: #fffdf8;
 $ink: #1e2230;
@@ -21,11 +17,6 @@ $colors: (
 );
 
 $shadow: 0 12px 34px rgba(30, 34, 48, .16);
-
-
-// =====================================
-// GLOBAL
-// =====================================
 
 :root {
   color-scheme: light;
@@ -89,11 +80,6 @@ main {
   max-width: 480px;
 }
 
-
-// =====================================
-// CARD
-// =====================================
-
 .card {
   width: 100%;
   padding: 28px 22px;
@@ -133,11 +119,6 @@ p {
   font-size: .9rem;
 }
 
-
-// =====================================
-// START SCREEN
-// =====================================
-
 .faces {
   display: flex;
   justify-content: center;
@@ -159,11 +140,6 @@ p {
     }
   }
 }
-
-
-// =====================================
-// PROGRESS
-// =====================================
 
 .dots {
   display: flex;
@@ -198,11 +174,6 @@ p {
   margin-bottom: 10px;
 }
 
-
-// =====================================
-// QUESTION ILLUSTRATIONS
-// =====================================
-
 .art {
   width: 160px;
   height: 125px;
@@ -214,14 +185,7 @@ p {
   font-size: 5rem;
   line-height: 1;
 
-  // All illustrations are static.
-  // Question 4's ghost has no animation.
 }
-
-
-// =====================================
-// ANSWER OPTIONS
-// =====================================
 
 .opts {
   display: grid;
@@ -305,11 +269,6 @@ p {
   }
 }
 
-
-// =====================================
-// BUTTONS
-// =====================================
-
 button {
   font: inherit;
 }
@@ -356,11 +315,6 @@ button {
   cursor: pointer;
 }
 
-
-// =====================================
-// RESULTS
-// =====================================
-
 .big {
   width: 128px;
   height: 128px;
@@ -374,7 +328,6 @@ button {
   font-size: 4.2rem;
   margin: 0 auto 14px;
 
-  // Static result icon, no bouncing animation.
 }
 
 .pills {
@@ -413,11 +366,6 @@ button {
     font-size: .85rem;
   }
 }
-
-
-// =====================================
-// DARK MODE SWITCH
-// =====================================
 
 .theme {
   position: fixed;
@@ -474,12 +422,7 @@ button {
 :root[data-theme="dark"] .theme .knob {
   transform: translateX(32px);
 }
-
-
-// =====================================
-// TRANSITIONS
-// =====================================
-
+ 
 .pop {
   animation: pop .3s ease-out;
 }
@@ -495,11 +438,6 @@ button {
     transform: none;
   }
 }
-
-
-// =====================================
-// RESPONSIVE
-// =====================================
 
 @media (max-width: 380px) {
   .card {

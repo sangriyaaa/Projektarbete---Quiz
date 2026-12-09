@@ -1,8 +1,3 @@
-
-// =====================================
-// QUESTIONS
-// =====================================
-
 const QUESTIONS = [
   {
     q: "It’s been a draining week and the weekend finally arrives. What’s going through your head?",
@@ -85,8 +80,6 @@ const QUESTIONS = [
     ]
   },
 
-  // NEW QUESTIONS
-
   {
     q: "How do you usually react when someone hurts your feelings?",
     art: "❤️",
@@ -118,15 +111,6 @@ const QUESTIONS = [
     ]
   }
 ];
-
-
-// =====================================
-// ANIMALS
-// =====================================
-
-// Original personality combinations are retained.
-// The last three questions have their own scoring
-// preferences below.
 
 const ANIMALS = [
   {
@@ -242,20 +226,10 @@ const ANIMALS = [
   }
 ];
 
-
-// =====================================
-// ELEMENTS AND STATE
-// =====================================
-
 const app = document.getElementById("app");
 
 let step = 0;
 let answers = [];
-
-
-// =====================================
-// START SCREEN
-// =====================================
 
 function start() {
   step = 0;
@@ -284,11 +258,6 @@ function start() {
 
   document.getElementById("go").onclick = render;
 }
-
-
-// =====================================
-// QUESTION SCREEN
-// =====================================
 
 function render() {
   const Q = QUESTIONS[step];
@@ -365,11 +334,6 @@ function render() {
   }
 }
 
-
-// =====================================
-// MATCHING LOGIC
-// =====================================
-
 function slots(combo) {
   return combo.blueprint.split("|").map(
     slot => slot.split("/")
@@ -387,8 +351,6 @@ function result() {
 
       const blueprintSlots = slots(combo);
 
-      // Original 8 questions
-
       blueprintSlots.forEach((slot, i) => {
 
         if (slot.includes(answers[i])) {
@@ -402,8 +364,6 @@ function result() {
         }
 
       });
-
-      // New personal questions (9, 10 and 11)
 
       animal.extra[comboIndex].forEach((slot, i) => {
 
@@ -434,19 +394,10 @@ function result() {
 
   }).sort((a, b) => b.score - a.score);
 
-
-  // =====================================
-  // WINNER
-  // =====================================
-
   const top = ranked[0];
   const second = ranked[1];
 
   const exact = top.matches === QUESTIONS.length;
-
-  // =====================================
-  // RESULT SCREEN
-  // =====================================
 
   app.innerHTML = `
     <div class="pop">
@@ -514,11 +465,6 @@ function result() {
   document.getElementById("again").onclick = start;
 }
 
-
-// =====================================
-// DARK MODE
-// =====================================
-
 const root = document.documentElement;
 const themeBtn = document.getElementById("theme");
 
@@ -535,7 +481,7 @@ function applyTheme(theme, save = false) {
     try {
       localStorage.setItem("quiz-theme", theme);
     } catch (e) {
-      // Storage may be unavailable.
+
     }
   }
 }
@@ -545,7 +491,7 @@ let savedTheme = null;
 try {
   savedTheme = localStorage.getItem("quiz-theme");
 } catch (e) {
-  // Use system preference if storage is unavailable.
+
 }
 
 const systemDark = window.matchMedia(
@@ -567,10 +513,5 @@ themeBtn.onclick = () => {
   );
 
 };
-
-
-// =====================================
-// INITIALIZE
-// =====================================
 
 start();
