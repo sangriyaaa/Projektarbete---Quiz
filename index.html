@@ -29,6 +29,78 @@
   <main>
     <div id="app" class="card"></div>
   </main>
+
+
+  <template id="tpl-start">
+    <div class="pop">
+      <div class="faces"></div>
+
+      <h1>Which animal are you?</h1>
+
+      <p>
+        <span data-count></span> personal questions.
+        One animal that matches your personality.
+      </p>
+
+      <button class="primary" id="go">Let’s go!</button>
+    </div>
+  </template>
+
+  <template id="tpl-question">
+    <div class="pop">
+      <div class="dots"></div>
+
+      <span class="qn">Question <span data-step></span> of <span data-total></span></span>
+
+      <div class="art"></div>
+
+      <h2 id="question"></h2>
+
+      <div class="opts"></div>
+
+      <button class="ghost-back" id="back">← Back</button>
+    </div>
+  </template>
+
+  <template id="tpl-option">
+    <button class="opt"><b></b><span></span></button>
+  </template>
+
+  <template id="tpl-option-plain">
+    <button class="opt"></button>
+  </template>
+
+  <template id="tpl-result">
+    <div class="pop">
+      <div class="dots"></div>
+
+      <div class="big"></div>
+
+      <p class="muted" style="margin-bottom:4px">Your animal is...</p>
+
+      <h1 data-name></h1>
+
+      <div class="pills">
+        <span class="pill hl" data-combo></span>
+        <span class="pill" data-matches></span>
+        <span class="pill" data-runner></span>
+      </div>
+
+      <p data-text></p>
+
+      <p class="muted" style="margin-bottom:6px">Your answers</p>
+
+      <div class="combo"></div>
+
+      <p class="blueprint">
+        Closest combo (<span data-combo-name></span>):
+        <span data-blueprint></span>
+      </p>
+
+      <button class="primary" id="again">Try again</button>
+    </div>
+  </template>
+
   <script src="script.js"></script>
 </body>
 </html>

@@ -211,30 +211,42 @@ const app = document.getElementById("app");
 let step = 0;
 let answers = [];
 
+function show(templateId) {
+  const copy = document.getElementById(templateId).content.cloneNode(true);
+  app.replaceChildren(copy);
+}
+
+function clone(templateId) {
+  return document.getElementById(templateId).content.firstElementChild.cloneNode(true);
+}
+
+function make(tag, className, text = "") {
+  const element = document.createElement(tag);
+  element.className = className;
+  element.textContent = text;
+  return element;
+}
+
+function fillDots(container, current) {
+  QUESTIONS.forEach((_, i) => {
+    container.appendChild(
+      make("i", i < current ? "done" : i === current ? "now" : "")
+    );
+  });
+}
+
+
 function start() {
   step = 0;
   answers = [];
 
-  app.innerHTML = `
-    <div class="pop">
+  show("tpl-start");
 
-      <div class="faces">
-        ${ANIMALS.map(a => `<span>${a.emoji}</span>`).join("")}
-      </div>
+  app.querySelector("[data-count]").textContent = QUESTIONS.length;
 
-      <h1>Which animal are you?</h1>
-
-      <p>
-        ${QUESTIONS.length} personal questions.
-        One animal that matches your personality.
-      </p>
-
-      <button class="primary" id="go">
-        Let’s go!
-      </button>
-
-    </div>
-  `;
+  ANIMALS.forEach(animal => {
+    app.querySelector(".faces").appendChild(make("span", "", animal.emoji));
+  });
 
   document.getElementById("go").onclick = render;
 }
@@ -244,47 +256,29 @@ function render() {
 
   const two = Q.opts.length === 2;
 
-  app.innerHTML = `
-    <div class="pop">
+  show("tpl-question");
 
-      <div class="dots">
-        ${QUESTIONS.map((_, i) => `
-          <i class="${i < step ? "done" : i === step ? "now" : ""}"></i>
-        `).join("")}
-      </div>
+  fillDots(app.querySelector(".dots"), step);
 
-      <span class="qn">
-        Question ${step + 1} of ${QUESTIONS.length}
-      </span>
-
-      <div class="art">${Q.art}</div>
-
-      <h2 id="question"></h2>
-
-      <div class="opts ${two ? "two" : ""}"></div>
-
-      ${step > 0
-        ? '<button class="ghost-back" id="back">← Back</button>'
-        : ""
-      }
-
-    </div>
-  `;
-
+  app.querySelector("[data-step]").textContent = step + 1;
+  app.querySelector("[data-total]").textContent = QUESTIONS.length;
+  app.querySelector(".art").textContent = Q.art;
   app.querySelector("#question").textContent = Q.q;
 
   const box = app.querySelector(".opts");
 
-  Q.opts.forEach(([key, label], index) => {
-    const button = document.createElement("button");
+  if (two) {
+    box.classList.add("two");
+  }
 
-    button.className = "opt o" + ((index % 6) + 1);
+  Q.opts.forEach(([key, label], index) => {
+    const button = clone(two ? "tpl-option-plain" : "tpl-option");
+
+    button.classList.add("o" + ((index % 6) + 1));
 
     if (two) {
       button.textContent = label;
     } else {
-      button.innerHTML = "<b></b><span></span>";
-
       button.querySelector("b").textContent = key;
       button.querySelector("span").textContent = label;
     }
@@ -306,11 +300,13 @@ function render() {
 
   const back = document.getElementById("back");
 
-  if (back) {
+  if (step > 0) {
     back.onclick = () => {
       step--;
       render();
     };
+  } else {
+    back.remove();
   }
 }
 
@@ -324,32 +320,32 @@ function result() {
 
   const ranked = ANIMALS.map(animal => {
 
-const best = animal.combos.map(combo => {
+    const best = animal.combos.map(combo => {
 
-  let matches = 0;
-  let score = 0;
+      let matches = 0;
+      let score = 0;
 
-  slots(combo).forEach((slot, i) => {
+      slots(combo).forEach((slot, i) => {
 
-    if (slot.includes(answers[i])) {
+        if (slot.includes(answers[i])) {
 
-      matches++;
+          matches++;
 
-      score +=
-        1 +
-        0.3 * (1 - slot.length / QUESTIONS[i].opts.length) +
-        (QUESTIONS.length - i) * 0.0005;
-    }
+          score +=
+            1 +
+            0.3 * (1 - slot.length / QUESTIONS[i].opts.length) +
+            (QUESTIONS.length - i) * 0.0005;
+        }
 
-  });
+      });
 
-  return {
-    combo,
-    matches,
-    score
-  };
+      return {
+        combo,
+        matches,
+        score
+      };
 
-}).sort((a, b) => b.score - a.score);
+    }).sort((a, b) => b.score - a.score);
 
     return {
       animal,
@@ -363,68 +359,36 @@ const best = animal.combos.map(combo => {
 
   const exact = top.matches === QUESTIONS.length;
 
-  app.innerHTML = `
-    <div class="pop">
+  show("tpl-result");
 
-      <div class="dots">
-        ${QUESTIONS.map(() => '<i class="done"></i>').join("")}
-      </div>
+  QUESTIONS.forEach(() => {
+    app.querySelector(".dots").appendChild(make("i", "done"));
+  });
 
-      <div class="big">${top.animal.emoji}</div>
+  app.querySelector(".big").textContent = top.animal.emoji;
+  app.querySelector("[data-name]").textContent = top.animal.name + "!";
+  app.querySelector("[data-combo]").textContent = top.combo.label;
 
-      <p class="muted" style="margin-bottom:4px">
-        Your animal is...
-      </p>
+  app.querySelector("[data-matches]").textContent = exact
+    ? "Perfect combination"
+    : top.matches + " of " + QUESTIONS.length + " answers matched";
 
-      <h1>${top.animal.name}!</h1>
+  if (!exact && second.matches > 0) {
+    app.querySelector("[data-runner]").textContent =
+      "Runner-up: " + second.animal.emoji + " " + second.animal.name;
+  } else {
+    app.querySelector("[data-runner]").remove();
+  }
 
-      <div class="pills">
+  app.querySelector("[data-text]").textContent = top.animal.text;
 
-        <span class="pill hl">
-          ${top.combo.label}
-        </span>
+  answers.forEach(answer => {
+    app.querySelector(".combo").appendChild(make("i", "", answer));
+  });
 
-        <span class="pill">
-          ${
-            exact
-              ? "Perfect combination"
-              : top.matches + " of " + QUESTIONS.length + " answers matched"
-          }
-        </span>
-
-        ${
-          !exact && second.matches > 0
-            ? `
-              <span class="pill">
-                Runner-up: ${second.animal.emoji} ${second.animal.name}
-              </span>
-            `
-            : ""
-        }
-
-      </div>
-
-      <p>${top.animal.text}</p>
-
-      <p class="muted" style="margin-bottom:6px">
-        Your answers
-      </p>
-
-      <div class="combo">
-        ${answers.map(x => `<i>${x}</i>`).join("")}
-      </div>
-
-      <p class="blueprint">
-        Closest combo (${top.combo.label}):
-        ${top.combo.blueprint.split("|").join(" · ")}
-      </p>
-
-      <button class="primary" id="again">
-        Try again
-      </button>
-
-    </div>
-  `;
+  app.querySelector("[data-combo-name]").textContent = top.combo.label;
+  app.querySelector("[data-blueprint]").textContent =
+    top.combo.blueprint.split("|").join(" · ");
 
   document.getElementById("again").onclick = start;
 }
