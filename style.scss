@@ -119,6 +119,14 @@ p {
   font-size: .9rem;
 }
 
+.result-kicker {
+  margin-bottom: 4px;
+}
+
+.answers-label {
+  margin-bottom: 6px;
+}
+
 .faces {
   display: flex;
   justify-content: center;
@@ -365,14 +373,6 @@ button {
     padding: 5px 10px;
     font-size: .85rem;
   }
-
-  .blueprint {
-  color: var(--muted);
-  font-size: 0.72rem;
-  font-weight: 600;
-  line-height: 1.6;
-  margin: 0 0 16px;
-}
 }
 
 .blueprint {

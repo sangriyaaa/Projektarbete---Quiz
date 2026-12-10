@@ -227,6 +227,10 @@ function make(tag, className, text = "") {
   return element;
 }
 
+function setText(selector, text) {
+  app.querySelector(selector).textContent = text;
+}
+
 function fillDots(container, current) {
   QUESTIONS.forEach((_, i) => {
     container.appendChild(
@@ -242,7 +246,7 @@ function start() {
 
   show("tpl-start");
 
-  app.querySelector("[data-count]").textContent = QUESTIONS.length;
+  setText("[data-count]", QUESTIONS.length);
 
   ANIMALS.forEach(animal => {
     app.querySelector(".faces").appendChild(make("span", "", animal.emoji));
@@ -260,10 +264,10 @@ function render() {
 
   fillDots(app.querySelector(".dots"), step);
 
-  app.querySelector("[data-step]").textContent = step + 1;
-  app.querySelector("[data-total]").textContent = QUESTIONS.length;
+  setText("[data-step]", step + 1);
+  setText("[data-total]", QUESTIONS.length);
   app.querySelector(".art").textContent = Q.art;
-  app.querySelector("#question").textContent = Q.q;
+  setText("#question", Q.q);
 
   const box = app.querySelector(".opts");
 
@@ -366,12 +370,12 @@ function result() {
   });
 
   app.querySelector(".big").textContent = top.animal.emoji;
-  app.querySelector("[data-name]").textContent = top.animal.name + "!";
-  app.querySelector("[data-combo]").textContent = top.combo.label;
+  setText("[data-name]", top.animal.name + "!");
+  setText("[data-combo]", top.combo.label);
 
-  app.querySelector("[data-matches]").textContent = exact
+  setText("[data-matches]", exact
     ? "Perfect combination"
-    : top.matches + " of " + QUESTIONS.length + " answers matched";
+    : top.matches + " of " + QUESTIONS.length + " answers matched");
 
   if (!exact && second.matches > 0) {
     app.querySelector("[data-runner]").textContent =
@@ -380,21 +384,36 @@ function result() {
     app.querySelector("[data-runner]").remove();
   }
 
-  app.querySelector("[data-text]").textContent = top.animal.text;
+  setText("[data-text]", top.animal.text);
 
   answers.forEach(answer => {
     app.querySelector(".combo").appendChild(make("i", "", answer));
   });
 
-  app.querySelector("[data-combo-name]").textContent = top.combo.label;
-  app.querySelector("[data-blueprint]").textContent =
-    top.combo.blueprint.split("|").join(" · ");
+  setText("[data-combo-name]", top.combo.label);
+  setText("[data-blueprint]", top.combo.blueprint.split("|").join(" · "));
 
   document.getElementById("again").onclick = start;
 }
 
 const root = document.documentElement;
 const themeBtn = document.getElementById("theme");
+
+function readTheme() {
+  try {
+    return localStorage.getItem("quiz-theme");
+  } catch (e) {
+    return null;
+  }
+}
+
+function saveTheme(theme) {
+  try {
+    localStorage.setItem("quiz-theme", theme);
+  } catch (e) {
+    // Theme preference storage is optional.
+  }
+}
 
 function applyTheme(theme, save = false) {
 
@@ -406,21 +425,11 @@ function applyTheme(theme, save = false) {
   );
 
   if (save) {
-    try {
-      localStorage.setItem("quiz-theme", theme);
-    } catch (e) {
-
-    }
+    saveTheme(theme);
   }
 }
 
-let savedTheme = null;
-
-try {
-  savedTheme = localStorage.getItem("quiz-theme");
-} catch (e) {
-
-}
+const savedTheme = readTheme();
 
 const systemDark = window.matchMedia(
   "(prefers-color-scheme: dark)"

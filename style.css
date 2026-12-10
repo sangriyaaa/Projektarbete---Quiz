@@ -89,6 +89,14 @@ p {
   font-size: 0.9rem;
 }
 
+.result-kicker {
+  margin-bottom: 4px;
+}
+
+.answers-label {
+  margin-bottom: 6px;
+}
+
 .faces {
   display: flex;
   justify-content: center;
